@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gen-image: Generate images via Gemini API (gemini-2.0-flash-exp-image-generation)
+gen-image: Generate images via Gemini API (gemini-2.5-flash-image)
 
 Usage:
   gen-image --prompt "a cat on a beach" --output ./cat.png
@@ -24,7 +24,7 @@ def generate_image(prompt, width, height, api_key):
     }).encode()
 
     req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key={api_key}",
+        f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}",
         data=payload,
         headers={"Content-Type": "application/json"}
     )
